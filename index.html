@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>СДЭК Город: Зелёный счёт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fff;--s:#F4F8F5;--ln:#E2E9E4;--tx:#101A14;--mu:#65736A;--g:#1AB248;--gd:#0E8A34;--gl:#E7F7EC;--wr:#E8590C;--on:#fff;--sh:0 1px 3px rgba(16,26,20,.1);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1210;--s:#131B16;--ln:#24302A;--tx:#EAF1EC;--mu:#8D9E94;--g:#2BD65F;--gd:#2BD65F;--gl:#15271C;--wr:#FF9552;--on:#06210F;--sh:none}}
+:root[data-theme="dark"]{--bg:#0C1210;--s:#131B16;--ln:#24302A;--tx:#EAF1EC;--mu:#8D9E94;--g:#2BD65F;--gd:#2BD65F;--gl:#15271C;--wr:#FF9552;--on:#06210F;--sh:none}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:128px;background:var(--bg);color:var(--tx);font:16px/1.6 Nunito,"Varela Round","Trebuchet MS",sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;gap:16px;height:60px}
+.lg{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--tx);text-decoration:none;flex:none}
+.lg i{width:28px;height:28px;border-radius:9px;background:var(--g);display:block}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--mu);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;white-space:nowrap}
+nav a:hover{color:var(--tx);background:var(--s)}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:18px;cursor:pointer;flex:none}
+section{padding:64px 0;border-top:1px solid var(--ln)}
+section:first-of-type{border-top:0}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.08;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px;font-weight:800}
+.lead{color:var(--mu);font-size:18px;max-width:560px;margin:0 0 24px}
+.sub{color:var(--mu);margin:0 0 28px;max-width:560px}
+.mu{color:var(--mu);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--g);background:var(--g);color:var(--on);font:800 15px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.btn.o{background:transparent;color:var(--gd)}
+.btn:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;color:var(--mu);font-size:14px}
+.facts b{display:block;color:var(--tx);font-size:18px}
+.cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cols>div{border-top:2px solid var(--g);padding-top:14px}
+.cols small{color:var(--g);font-weight:800}
+.cols p{margin:0;color:var(--mu);font-size:15px}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:20px;padding:22px}
+.calc{display:grid;gap:20px}@media(min-width:860px){.calc{grid-template-columns:1fr 1.1fr;align-items:start}.stick{position:sticky;top:76px}}
+label,.lb{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin:18px 0 8px}
+.lb:first-child{margin-top:0}
+.lb b{color:var(--gd)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--mu);font:600 14px Nunito,sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--g);color:var(--on)}
+select{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}
+input[type=range]{width:100%;accent-color:var(--g);margin:6px 0}
+.stp{display:flex;align-items:center;gap:14px}.stp button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:20px;cursor:pointer}.stp b{font-size:20px;min-width:70px;text-align:center}
+.big{font-size:clamp(48px,9vw,68px);font-weight:800;line-height:1;color:var(--gd)}
+.big small{font-size:16px;color:var(--mu);font-weight:600;margin-left:6px}
+.sch{margin:18px 0;display:grid;gap:8px}
+.rw{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.rw i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ln);flex:none}
+.rw[aria-pressed="true"]{border-color:var(--g);background:var(--gl)}
+.rw[aria-pressed="true"] i{border-color:var(--g);background:radial-gradient(var(--g) 45%,transparent 50%)}
+.rw span{flex:1;font-weight:600}.rw em{font-style:normal;color:var(--mu);font-size:14px;text-align:right}
+.tag{white-space:nowrap;display:inline-block;margin-top:2px;font-size:11px;font-weight:800;color:var(--on);background:var(--g);border-radius:999px;padding:1px 8px;margin-left:6px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln);margin-top:16px;padding-top:16px;text-align:center}
+.kp b{display:block;font-size:22px;font-weight:800;color:var(--gd)}.kp span{font-size:12px;color:var(--mu)}
+svg.map{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--ln);border-radius:16px}
+.hub{fill:var(--g)}.hs{fill:var(--ln)}.pt{fill:var(--g)}
+.rt{fill:none;stroke-linecap:round;stroke-dasharray:5 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.wk{fill:none;stroke:var(--mu);stroke-width:1;stroke-dasharray:2 4}
+.two{display:grid;gap:20px}@media(min-width:860px){.two{grid-template-columns:3fr 2fr}}
+.fl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.mpt{cursor:pointer}.mpt circle{fill:var(--bg);stroke:var(--g);stroke-width:2}.mpt.pv circle{fill:var(--gl)}.mpt.sel circle{fill:var(--g)}.mpt.sel text{fill:var(--on)}.mpt.off{opacity:.2}.mpt text{font:800 10px Nunito,sans-serif;text-anchor:middle;fill:var(--tx)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--ln);font-size:14px}
+.tabs{display:inline-flex;background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:3px;gap:3px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button{min-height:42px;padding:0 16px;border:0;border-radius:11px;background:transparent;color:var(--mu);font:600 14px Nunito,sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--g);color:var(--on)}
+.bar{height:10px;border-radius:5px;background:var(--ln);overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--g);border-radius:5px;transition:width .5s}
+.chart{display:flex;align-items:flex-end;gap:6px;height:100px;margin-top:16px}.chart div{flex:1;background:var(--g);border-radius:5px 5px 0 0;transition:height .4s}.chart div.f{opacity:.35}
+.cl{display:flex;gap:6px}.cl span{flex:1;text-align:center;font-size:11px;color:var(--mu)}
+.sw{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:14px;padding:12px 14px;margin-bottom:8px;font:inherit;cursor:pointer;min-height:60px}
+.sw .t{flex:1}.sw b{display:block;font-size:14px}.sw small{color:var(--mu)}
+.sw u{width:44px;height:26px;border-radius:13px;background:var(--ln);position:relative;flex:none;transition:.2s}.sw u::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-pressed="true"]{border-color:var(--g)}.sw[aria-pressed="true"] u{background:var(--g)}.sw[aria-pressed="true"] u::after{left:21px}
+.badge{margin-top:14px;padding:14px;border:1px dashed var(--ln);border-radius:14px;color:var(--mu);font-size:14px}.badge.on{border:1px solid var(--g);color:var(--tx);background:var(--gl)}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.plan.h{border-color:var(--g);background:var(--bg);box-shadow:0 0 0 1px var(--g)}
+.pr{font-size:26px;font-weight:800;margin:6px 0}.plan ul{padding-left:18px;margin:0;color:var(--mu);font-size:14px}
+form{display:grid;gap:12px;max-width:520px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit}
+.ck{display:flex;gap:10px;font-size:13px;color:var(--mu);align-items:flex-start}.ck input{margin-top:4px;accent-color:var(--g)}
+dialog{border:1px solid var(--ln);border-radius:20px;background:var(--bg);color:var(--tx);max-width:500px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(0,0,0,.45)}
+pre{white-space:pre-wrap;font:14px/1.6 Nunito,sans-serif;background:var(--s);border-radius:14px;padding:14px;margin:12px 0}
+footer{padding:28px 0 8px;color:var(--mu);font-size:13px;border-top:1px solid var(--ln)}
+.road{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:96px;z-index:4;pointer-events:none;overflow:hidden;background:linear-gradient(transparent,var(--bg) 70%)}
+.road .sk{position:absolute;left:0;right:0;bottom:10px;height:70px;background-repeat:repeat-x;background-size:360px 70px}
+.road .ln{position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--ln)}
+.road .ln::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 16px,transparent 16px 40px);background-position:var(--lx,0) 0;opacity:.7}
+.carw{position:absolute;left:0;bottom:10px;will-change:transform}.carw svg{display:block}
+.stk{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0;background:var(--ln)}.stk i{display:block;height:100%}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu)}.lgd span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+details{margin-top:18px;border-top:1px solid var(--ln);padding-top:6px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.dim{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+input[type=number]{width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}
+.mw{position:relative}.mw svg{touch-action:pan-y;user-select:none}
+.dst{stroke:var(--bg);stroke-width:2;cursor:pointer;transition:stroke .2s,filter .2s}
+.dst:hover{stroke:var(--g);stroke-width:3;filter:drop-shadow(0 0 6px var(--g))}
+.dst.on{stroke:var(--g);stroke-width:4;filter:drop-shadow(0 0 10px var(--g))}
+.mpt{cursor:pointer}.mpt circle.c{fill:var(--bg);stroke:var(--g);stroke-width:2}.mpt.pv circle.c{fill:var(--g)}.mpt.pv text{fill:var(--on)}
+.mpt .ha{fill:var(--g);opacity:0;transition:opacity .2s;pointer-events:none}.mpt:hover .ha,.mpt.sel .ha{opacity:.3}.mpt.sel circle.c{stroke-width:4}
+.mpt.off{opacity:.2}.mpt text{font:800 10px Nunito,sans-serif;text-anchor:middle;pointer-events:none;fill:var(--tx)}
+.lab{font:800 12px Nunito,sans-serif;text-anchor:middle;fill:var(--tx);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.lab small{font-weight:600}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--bg);color:var(--tx);border:1px solid var(--g);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:220px}
+.mc{position:absolute;right:10px;top:10px;display:grid;gap:6px}.mc button{width:40px;height:40px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:800 18px Nunito,sans-serif;cursor:pointer}
+.gr{height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(140,62%,52%),hsl(85,62%,52%),hsl(25,62%,52%));margin-top:10px}
+.tg{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:600 14px Nunito,sans-serif;cursor:pointer}.tg[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:var(--on)}
+.nd{cursor:pointer}.nd circle{fill:var(--bg);stroke:var(--mu);stroke-width:2;transition:.2s}.nd:hover circle{stroke:var(--g);filter:drop-shadow(0 0 5px var(--g))}.nd.on circle{fill:var(--g);stroke:var(--g);filter:drop-shadow(0 0 8px var(--g))}.nd text{font:700 11px Nunito,sans-serif;fill:var(--tx);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.gl{stroke:var(--ln);stroke-width:1;opacity:.7}.lk{stroke:var(--mu);stroke-width:1.5;opacity:.5}
+.mbar{display:grid;grid-template-columns:70px 1fr 74px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w hd"><a class="lg" href="#top"><i></i>Зелёный счёт</a>
+<nav><a href="#adv">Преимущества</a><a href="#how">Как работает</a><a href="#demo">Калькулятор</a><a href="#map">Карта</a><a href="#cab">Кабинеты</a><a href="#price">Тарифы</a><a href="#contact">Контакты</a></nav>
+<button class="ib" id="th" aria-label="Сменить тему">◐</button></div></header>
+
+<main class="w" id="top">
+<section>
+<h1>Углеродный след каждой посылки. Видно, считается, снижается.</h1>
+<p class="lead">СДЭК Город подбирает схему доставки по весу, маршруту и району, сравнивает след и цену и готовит отчёт Scope 3.</p>
+<div class="acts"><a class="btn" href="#demo">Рассчитать след</a><a class="btn o" href="#how">Как это работает</a></div>
+<div class="facts"><div><b>ISO 14083</b>логика расчёта</div><div><b>3 схемы</b>курьер, пункт, постамат</div><div><b>Scope 3</b>готовый отчёт</div></div>
+<p class="mu" style="margin-top:28px">Демонстрационные данные. Коэффициенты ориентировочные (логика ISO 14083 и GLEC), итог подтверждает оператор.</p>
+</section>
+
+<section id="adv"><h2>Почему это нужно</h2><p class="sub">Доставка остаётся «чёрным ящиком» для отчётности и бюджета.</p>
+<div class="cols"><div><small>01</small><h3>Невидимый след</h3><p>Цену и срок вы знаете, а сколько CO₂ породил заказ, нет.</p></div><div><small>02</small><h3>Лишняя последняя миля</h3><p>Десятки поездок к одному кварталу вместо одной до пункта выдачи.</p></div><div><small>03</small><h3>Отчётность вручную</h3><p>Данные для Scope 3 приходится собирать из разных источников.</p></div></div></section>
+
+<section id="how"><h2>Как это работает</h2><p class="sub">Четыре шага от параметров посылки до отчёта.</p>
+<div class="cols"><div><small>01</small><h3>Опишите отправку</h3><p>Вес, маршрут, транспорт и объём.</p></div><div><small>02</small><h3>Сравните схемы</h3><p>След и цена рядом, лучшая схема отмечена.</p></div><div><small>03</small><h3>Примените совет</h3><p>Объединение рейсов, перевод адресов в постаматы.</p></div><div><small>04</small><h3>Получите отчёт</h3><p>Scope 3 в PDF и Excel, бейдж «Зелёный партнёр».</p></div></div></section>
+
+<section id="demo"><h2>Калькулятор</h2><p class="sub">Меняйте параметры: результат справа обновляется сразу.</p>
+<div class="calc"><div class="card">
+<div class="lb">Вес посылки <b id="mv"></b></div>
+<div class="seg" data-k="m"><button data-v="0.5">0,5 кг</button><button data-v="2">2 кг</button><button data-v="5">5 кг</button><button data-v="10">10 кг</button></div>
+<label for="rs">Маршрут</label><select id="rs"><option value="700">Москва — Санкт-Петербург</option><option value="800">Москва — Казань</option><option value="3300">Москва — Новосибирск</option><option value="0">Своё расстояние</option></select>
+<div class="lb" style="margin-top:12px">Расстояние <b id="dv"></b></div><input id="d" type="range" min="50" max="6000" step="50" aria-label="Расстояние, км">
+<div class="lb">Транспорт между городами</div>
+<div class="seg" data-k="tr"><button data-v="0.097">Авто</button><button data-v="0.025">Поезд</button><button data-v="0.60">Самолёт</button></div>
+<div class="lb">Посылок в месяц</div><div class="stp"><button id="mn" aria-label="Меньше">−</button><b id="nv"></b><button id="pl" aria-label="Больше">+</button></div>
+<div class="lb">Объединить отправки в один рейс <b id="kv"></b></div><input id="k" type="range" min="0" max="60" step="5" aria-label="Доля объединённых отправок">
+<details><summary>Дополнительные параметры</summary>
+<div class="lb">Габариты, см (длина × ширина × высота)</div><div class="dim"><input type="number" id="bl" min="1" max="200" aria-label="Длина"><input type="number" id="bw" min="1" max="200" aria-label="Ширина"><input type="number" id="bh" min="1" max="200" aria-label="Высота"></div>
+<div class="lb">Расход фургона, л/100 км <b id="fcv"></b></div><input id="fc" type="range" min="7" max="16" step="0.5" aria-label="Расход фургона">
+<div class="lb">Посылок в рейсе курьера <b id="fnv"></b></div><input id="fn" type="range" min="20" max="100" step="5" aria-label="Посылок в рейсе">
+<div class="lb">Получатели приезжают за посылкой на машине <b id="crv"></b></div><input id="rcar" type="range" min="0" max="100" step="5" aria-label="Доля приезжающих на машине">
+<div class="lb"><label for="dcl" style="margin:0">Класс качества данных</label></div><select id="dcl"><option value="A">A: факт (телематика)</option><option value="B" selected>B: модель по маршруту</option><option value="C">C: усреднённые значения</option></select></details>
+<p class="mu" style="margin:14px 0 0">Метод: ISO 14083 / GLEC, граница WTW. Коэффициенты ориентировочные, цена условная (в рабочей версии из тарифов оператора).</p></div>
+<div class="card stick"><div class="mu">Углеродный след посылки</div><div class="big"><span id="o">0</span><small>кг CO₂е</small></div><div class="mu" id="rg"></div><p class="mu" id="s2" style="margin:8px 0 0"></p>
+<div class="sch" id="sch" role="group" aria-label="Схема доставки"></div>
+<svg class="map" viewBox="0 0 360 200" id="cm" role="img" aria-label="Схема доставки по району"></svg><div class="mu" id="mt" style="margin-top:8px"></div>
+<div class="kp"><div><b id="y1">0</b><span>т CO₂ в год</span></div><div><b id="y2">0</b><span>тыс. ₽ в год</span></div><div><b id="y3">0%</b><span>меньше следа</span></div></div>
+<div id="bk" style="margin-top:14px"></div><p class="mu" id="hn" style="margin:10px 0 0"></p><p class="mu" id="rf" style="margin:6px 0 0"></p>
+<div class="acts" style="margin-top:16px"><button class="btn" id="sd">Сформировать заявку</button><button class="btn o" id="cp">Скопировать расчёт</button></div></div></div></section>
+
+<section id="map"><h2>Интерактивные карты</h2><p class="sub">Условный город и сеть маршрутов. Наведите курсор или нажмите на район, точку или город.</p>
+<div class="tabs" id="mt2" role="tablist"><button role="tab" aria-selected="true">Город</button><button role="tab" aria-selected="false">Сеть маршрутов</button></div>
+<div id="m0">
+<div class="fl"><div class="seg" id="ly" role="group" aria-label="Слой карты"><button data-l="0" aria-pressed="true">След</button><button data-l="1" aria-pressed="false">Ячейки</button><button data-l="2" aria-pressed="false">Охват</button></div>
+<button class="tg" id="tg1" aria-pressed="false">Зоны 10 минут пешком</button><button class="tg" id="tg2" aria-pressed="false">Маршруты курьеров</button><button class="tg" id="tg3" aria-pressed="false">Только постаматы</button></div>
+<div class="fl"><label for="ms" style="margin:0;gap:8px">Доля адресов в пунктах выдачи <b id="msv"></b></label><input id="ms" type="range" min="0" max="80" step="5" value="30" style="max-width:200px"><label for="fr" style="margin:0;gap:8px">Свободно от <b id="fv">0</b></label><input id="fr" type="range" min="0" max="40" step="5" value="0" style="max-width:160px" aria-label="Минимум свободных ячеек"></div>
+<p class="mu" id="sm" style="margin:0 0 12px;font-weight:600"></p>
+<div class="two"><div class="mw" id="mw"><svg id="mm" viewBox="0 0 640 420" role="img" aria-label="Карта условного города: районы, пункты выдачи и постаматы"><defs></defs><g id="vp"></g></svg>
+<div class="mc"><button id="zi" aria-label="Приблизить">+</button><button id="zo" aria-label="Отдалить">−</button><button id="zr" aria-label="Сбросить масштаб">⌂</button></div><div class="tip" id="tip" hidden></div></div>
+<div class="card"><h3 id="dn">Выберите район или точку</h3><p class="mu" id="dd">Нажмите на район, чтобы увидеть след последней мили, или на точку, чтобы увидеть свободные ячейки. Приближение: кнопки + и −, перетаскивание, Ctrl + колесо.</p><button class="btn o" id="ad" hidden>Добавить к сравнению</button>
+<div class="gr"></div><div class="mu" id="lgt" style="margin-top:6px"></div>
+<div style="margin-top:16px"><b>Сравнение: <span id="cc">0</span> из 3</b><div id="cl"></div></div></div></div></div>
+<div id="m1" hidden><div class="fl"><label for="rsa" style="margin:0">Откуда</label><select id="rsa" style="max-width:220px"></select><label for="rsb" style="margin:0">Куда</label><select id="rsb" style="max-width:220px"></select></div>
+<div class="two"><div class="mw"><svg id="rm" viewBox="0 0 880 400" role="img" aria-label="Схематическая карта сети маршрутов по России"></svg></div>
+<div class="card"><h3 id="rn"></h3><p class="mu" id="rd"></p><div id="rb2"></div><p class="mu" id="rh"></p><div class="acts" style="margin-top:12px"><button class="btn" id="ra2">Применить в калькуляторе</button></div></div></div></div>
+</section>
+
+<section id="cab"><h2>Кабинеты</h2><p class="sub">Каждому участнику свой экран. Условные данные.</p>
+<div class="tabs" id="rp" role="tablist"><button role="tab" aria-selected="true">Клиент</button><button role="tab" aria-selected="false">Оператор пунктов</button><button role="tab" aria-selected="false">Управляющая компания</button></div>
+<div id="r0" class="calc"><div class="card"><h3>Углеродный бюджет на год</h3><div class="bar"><i id="bg"></i></div><div class="mu" id="bt"></div><div class="chart" id="ch"></div><div class="cl" id="lb"></div><p class="mu">Выбросы по месяцам, кг CO₂. Светлые столбцы — прогноз.</p></div>
+<div class="card"><h3>Что можно улучшить</h3><p class="mu" style="margin:0 0 12px">Включите рекомендацию и посмотрите на бюджет.</p>
+<button class="sw" aria-pressed="false" data-s="1100" data-r="14200"><span class="t"><b>Объединить 40 отправок в Москву на среду</b><small>−1,1 т CO₂ · −14 200 ₽ в год</small></span><u></u></button>
+<button class="sw" aria-pressed="false" data-s="600" data-r="6800"><span class="t"><b>30% адресов в Казани — в постаматы</b><small>−0,6 т CO₂ · −6 800 ₽ в год</small></span><u></u></button>
+<button class="sw" aria-pressed="false" data-s="400" data-r="3500"><span class="t"><b>Принимать возвраты в пункте выдачи</b><small>−0,4 т CO₂ · −3 500 ₽ в год</small></span><u></u></button>
+<div class="kp"><div><b id="cs">0</b><span>т CO₂ сэкономлено</span></div><div><b id="cr">0</b><span>тыс. ₽ сэкономлено</span></div><div><b id="ct">0</b><span>включено</span></div></div>
+<div class="badge" id="bd"></div></div></div>
+<div id="r1" class="card" hidden><h3>Загрузка ячеек по дням недели, %</h3><div class="kp"><div><b>72%</b><span>занято ячеек</span></div><div><b>340</b><span>возвратов за месяц</span></div><div><b>−18%</b><span>поездок курьера</span></div></div><div class="chart" id="c1"></div><div class="cl" id="l1"></div></div>
+<div id="r2" class="card" hidden><h3>Сеть по городам, т CO₂ за год</h3><div class="kp"><div><b>120</b><span>точек в сети</span></div><div><b>84 т</b><span>CO₂ сэкономлено</span></div><div><b>4,6</b><span>рейтинг надёжности</span></div></div><div class="chart" id="c2"></div><div class="cl" id="l2"></div></div></section>
+
+<section id="price"><h2>Тарифы</h2><p class="sub">Рабочие ориентиры, цены нужно проверить тестом.</p>
+<div class="plans"><div class="card plan"><h3>Старт</h3><div class="pr">0 ₽</div><ul><li>След в накладной и кабинете</li><li>Калькулятор схем</li></ul></div>
+<div class="card plan"><h3>Профессиональный</h3><div class="pr">от 5 000 ₽ / мес</div><ul><li>Отчёт Scope 3, PDF и Excel</li><li>API для учётной системы</li><li>Рекомендации по консолидации</li></ul></div>
+<div class="card plan h"><h3>Расширенный</h3><div class="pr">от 15 000 ₽ / мес</div><ul><li>Углеродный бюджет и бейдж</li><li>Интеграции 1С и ERP</li><li>Отраслевая аналитика</li><li>Консалтинг и внедрение</li></ul></div></div></section>
+
+<section id="contact"><h2>Подключите организацию</h2><p class="sub">Оставьте контакты, и мы покажем платформу на ваших данных.</p>
+<form id="fm"><div class="seg" id="rl"><button type="button" aria-pressed="true">Отправляю</button><button type="button" aria-pressed="false">Принимаю</button><button type="button" aria-pressed="false">Управляю сетью</button></div>
+<input type="text" id="f1" placeholder="Название организации" required aria-label="Название организации"><input type="email" id="f2" placeholder="Рабочий email" required aria-label="Рабочий email"><input type="tel" id="f3" placeholder="Телефон" aria-label="Телефон"><textarea id="f4" rows="3" placeholder="Комментарий" aria-label="Комментарий"></textarea>
+<label class="ck" style="display:flex;justify-content:flex-start;font-weight:400;margin:0"><input type="checkbox" required> Согласен на обработку персональных данных</label><div><button class="btn" type="submit">Отправить запрос</button></div><span class="mu">Демо: данные никуда не отправляются.</span></form></section>
+<footer>Демонстрационные данные. Реальные цены и значения подтверждаются оператором. Учебный прототип конкурсной работы.</footer>
+</main>
+
+<dialog id="dg"><h3 id="dh">Демо-заявка</h3><pre id="dt"></pre><button class="btn" id="dc">Закрыть</button></dialog>
+
+<div class="road" aria-hidden="true"><div class="sk" id="sk1"></div><div class="sk" id="sk2"></div><div class="ln" id="ln"></div>
+<div class="carw" id="car"><svg viewBox="0 0 100 44" width="78" height="34"><path d="M4 33Q4 23 16 21L32 8Q37 4 44 4H66Q75 4 81 13L91 22Q97 25 96 33Z" fill="#1AB248"/><path d="M36 10L44 7H64Q70 7 74 13L79 21H31Z" fill="#0C1A12" opacity=".85"/><g id="w1"><circle cx="26" cy="34" r="8" fill="#0C1A12"/><path d="M26 28V40M20 34H32" stroke="#fff" stroke-width="2"/></g><g id="w2"><circle cx="74" cy="34" r="8" fill="#0C1A12"/><path d="M74 28V40M68 34H80" stroke="#fff" stroke-width="2"/></g></svg></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},Q=function(s){return document.querySelectorAll(s)},F=function(x,d){return x.toLocaleString('ru-RU',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})};
+$('th').onclick=function(){var r=document.documentElement,c=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.theme=c==='dark'?'light':'dark'};
+function seg(id,fn){Q('#'+id+' button').forEach(function(b,i){b.onclick=function(){Q('#'+id+' button').forEach(function(x){x.setAttribute('aria-selected',x===b);x.setAttribute('aria-pressed',x===b)});fn(i,b)}})}
+seg('rp',function(i){['r0','r1','r2'].forEach(function(x,j){$(x).hidden=j!==i})});seg('rl',function(){});
+var st={m:2,d:800,tr:0.097,n:500,k:20,s:0,L:30,W:20,H:15,c:10,N:50,car:30,cls:'B'},rs;
+var UF={A:.10,B:.25,C:.50},EFF=3.2,HUB=0.06,ETA=0.5,KV=5000;
+var S=[{n:'Курьер до двери',fee:150},{n:'Пункт выдачи',fee:0},{n:'Постамат',fee:-10}];
+var H=[[215,28],[285,62],[320,118],[270,168],[205,150],[160,80]];
+function mch(){return Math.max(st.m,st.L*st.W*st.H/KV)}
+function res(){var mc=mch(),tr=mc/1000*st.d*st.tr,ek=st.c/100*EFF,k=st.k/100,u=UF[st.cls],base=250+15*mc+0.12*st.d;
+var lms=[100/st.N*ek*(1-ETA*k),40/150*ek,30/200*ek];
+return S.map(function(s,i){var lm=lms[i],e=tr+HUB+lm,U=Math.sqrt(Math.pow(u*tr,2)+Math.pow(.5*HUB,2)+Math.pow(u*lm,2));return{tr:tr,hub:HUB,lm:lm,co2:e,U:U,pr:base+s.fee*(i===0?1-k*.3:1),ref:i===0?0:2.4*(st.car/100)*0.2}})}
+function ln(a,b,c,w,cl){return '<line class="'+(cl||'rt')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function near(h,P){var b=P[0];P.forEach(function(p){if(Math.hypot(p[0]-h[0],p[1]-h[1])<Math.hypot(b[0]-h[0],b[1]-h[1]))b=p});return b}
+function cmap(){var hub=[40,100],o='';if(st.s===0){H.forEach(function(h){o+=ln(hub,h,'var(--wr)',2)})}else{var P=st.s===1?[[235,100]]:[[200,70],[270,140]];P.forEach(function(p){o+=ln(hub,p,'var(--g)',3)});H.forEach(function(h){o+=ln(near(h,P),h,'',1,'wk')});P.forEach(function(p){o+='<circle class="pt" cx="'+p[0]+'" cy="'+p[1]+'" r="8"/>'})}
+H.forEach(function(h){o+='<rect class="hs" x="'+(h[0]-7)+'" y="'+(h[1]-7)+'" width="14" height="14" rx="3"/>'});o+='<rect class="hub" x="24" y="84" width="32" height="32" rx="8"/><text x="40" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on)">СДЭК</text>';$('cm').innerHTML=o;$('mt').textContent=st.s===0?'Курьер развозит 6 заказов района: 6 остановок.':st.s===1?'Одна поездка до пункта, дальше соседи забирают сами.':'Две поездки до постаматов рядом с домами.'}
+function calc(){rs=res();var r=rs,bi=0;r.forEach(function(x,i){if(x.co2<r[bi].co2)bi=i});var c=r[st.s],d=r[0];
+$('mv').textContent=F(st.m,1)+' кг';$('dv').textContent=F(st.d)+' км';$('nv').textContent=F(st.n);$('kv').textContent=st.k+'%';$('d').value=st.d;$('k').value=st.k;
+$('bl').value=st.L;$('bw').value=st.W;$('bh').value=st.H;$('fc').value=st.c;$('fcv').textContent=F(st.c,1);$('fn').value=st.N;$('fnv').textContent=st.N;$('rcar').value=st.car;$('crv').textContent=st.car+'%';$('dcl').value=st.cls;
+$('o').textContent=F(c.co2,2);$('rg').textContent='± '+F(c.U,2)+' кг · класс данных '+st.cls+' · диапазон '+F(Math.max(0,c.co2-c.U),2)+'–'+F(c.co2+c.U,2);
+$('s2').textContent=st.s===0?'Выберите другую схему и посмотрите, что изменится.':'На '+F((d.co2-c.co2)/d.co2*100)+'% чище курьера и на '+F(d.pr-c.pr)+' ₽ дешевле (цена условная).';
+$('sch').innerHTML=S.map(function(s,i){return '<button class="rw" aria-pressed="'+(i===st.s)+'" data-i="'+i+'"><i></i><span>'+s.n+(i===bi?'<b class="tag">лучше всего</b>':'')+'</span><em>'+F(r[i].co2,2)+' кг · '+F(r[i].pr)+' ₽</em></button>'}).join('');
+Q('.rw').forEach(function(b){b.onclick=function(){st.s=+b.dataset.i;calc()}});
+var P=[['Магистраль',c.tr,'#6C8C7B'],['Хаб',c.hub,'#B8C9BF'],['Последняя миля',c.lm,'var(--g)']];
+$('bk').innerHTML='<div class="stk" role="img" aria-label="Состав следа">'+P.map(function(p){return '<i style="width:'+p[1]/c.co2*100+'%;background:'+p[2]+'"></i>'}).join('')+'</div><div class="lgd">'+P.map(function(p){return '<span style="--c:'+p[2]+'">'+p[0]+' '+F(p[1],2)+' кг</span>'}).join('')+'</div>';
+var sh=c.tr/c.co2;$('hn').textContent=sh>.6?'Решает магистраль ('+F(sh*100)+'% следа): смените вид транспорта, схема последней мили почти ничего не меняет.':'Решает последняя миля ('+F(c.lm/c.co2*100)+'% следа): перевод адресов на пункт выдачи или постамат даёт основной эффект.';
+$('rf').textContent=st.s===0?'Поездок получателей нет: курьер довозит до двери.':'Справочно, не входит в итог: поездки получателей добавят около '+F(c.ref,2)+' кг при '+st.car+'% приезжающих на машине.';
+var yr=(d.co2-r[bi].co2)*st.n*12/1000,ys=(d.pr-r[bi].pr)*st.n*12/1000;$('y1').textContent=F(yr,1);$('y2').textContent=F(ys);$('y3').textContent=F((d.co2-r[bi].co2)/d.co2*100)+'%';
+Q('.seg[data-k] button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.v===st[b.parentNode.dataset.k])});
+var m=[700,800,3300].indexOf(st.d);$('rs').value=m<0?'0':String(st.d);cmap();
+window.sumTxt='Расчёт «Зелёный счёт» (демо)\nПосылка: '+F(st.m,1)+' кг (расчётная '+F(mch(),1)+' кг), '+F(st.d)+' км, '+F(st.n)+' посылок в месяц\nСхема: '+S[st.s].n+'\nСлед: '+F(c.co2,2)+' кг CO₂е ± '+F(c.U,2)+', класс данных '+st.cls+'\nСостав: магистраль '+F(c.tr,2)+', хаб '+F(c.hub,2)+', последняя миля '+F(c.lm,2)+'\nЦена (условная): '+F(c.pr)+' ₽\nЛучшая схема: '+S[bi].n+', экономия за год: '+F(yr,1)+' т CO₂е и '+F(ys)+' тыс. ₽\nМетод: ISO 14083 / GLEC, граница WTW. Коэффициенты ориентировочные, итог подтверждает оператор.'}
+function bind(id,k){$(id).oninput=function(){st[k]=Math.max(1,+this.value||1);calc()}}
+bind('bl','L');bind('bw','W');bind('bh','H');bind('fc','c');bind('fn','N');bind('rcar','car');$('rcar').oninput=function(){st.car=+this.value;calc()};$('dcl').onchange=function(){st.cls=this.value;calc()};
+Q('.seg[data-k] button').forEach(function(b){b.onclick=function(){st[b.parentNode.dataset.k]=+b.dataset.v;calc()}});
+$('rs').onchange=function(){if(+this.value)st.d=+this.value;calc()};$('d').oninput=function(){st.d=+this.value;calc()};$('k').oninput=function(){st.k=+this.value;calc()};$('mn').onclick=function(){st.n=Math.max(10,st.n-50);calc()};$('pl').onclick=function(){st.n=Math.min(100000,st.n+50);calc()};
+function dlg(h,t){$('dh').textContent=h;$('dt').textContent=t;$('dg').showModal()}
+$('sd').onclick=function(){dlg('Демо-заявка',sumTxt+'\n\nЗаявка сформирована только для демонстрации.')};$('dc').onclick=function(){$('dg').close()};
+$('cp').onclick=function(){var b=this;try{navigator.clipboard.writeText(sumTxt).then(function(){b.textContent='Скопировано'})}catch(e){dlg('Расчёт',sumTxt)}};
+calc();
+var D=[['Центр',[[250,140],[330,120],[410,140],[440,210],[410,280],[330,300],[250,280],[220,210]],[330,215],900,1.2,.8],
+['Север',[[120,90],[250,40],[400,40],[520,90],[410,140],[330,120],[250,140]],[330,80],650,2.0,.5],
+['Восток',[[520,90],[560,200],[520,330],[410,280],[440,210],[410,140]],[505,205],500,2.6,.4],
+['Юг',[[520,330],[400,380],[250,380],[120,330],[250,280],[330,300],[410,280]],[330,355],700,2.2,.55],
+['Запад',[[120,330],[80,200],[120,90],[250,140],[220,210],[250,280]],[150,215],450,2.8,.35]];
+var PT=[['ПВЗ «Центр»',1,300,190,18,120,0],['Постамат у метро',0,375,245,32,60,0],['ПВЗ «Парк»',1,330,75,9,200,1],['Постамат «Школа»',0,230,70,5,150,1],['Постамат ЖК «Река»',0,500,150,26,90,2],['ПВЗ «Рынок»',1,470,265,14,260,2],['Постамат «Бульвар»',0,320,335,38,70,3],['ПВЗ «Набережная»',1,200,350,21,180,3],['ПВЗ «Вокзал»',1,165,255,22,310,4],['Постамат «Лесной»',0,175,145,12,130,4]];
+var WH=[90,250],ms=30,sel=null,cmp=[],ly=0,zn=false,rt=false,onlyP=false,T={x:0,y:0,k:1},moved=false;
+function hue(t){t=Math.max(0,Math.min(1,t));return 'hsla('+(140-115*t)+',62%,52%,.6)'}
+function dm(){var ek=st.c/100*EFF,k=st.k/100,s=ms/100;return D.map(function(d,i){var fr=0;PT.forEach(function(p){if(p[6]===i)fr+=p[4]});var door=d[4]*ek*(1-ETA*k),pv=40/150*ek,sc=s*d[5],it=(1-sc)*door+sc*pv;return{n:d[0],par:d[3],base:door,it:it,kg:d[3]*it,kg0:d[3]*door,cov:d[5],free:fr}})}
+function lv(x){return ly===0?x.it:ly===1?1-x.free/60:1-x.cov}
+function vt(x){return ly===0?F(x.it,2)+' кг/посылку':ly===1?x.free+' свободных ячеек':Math.round(x.cov*100)+'% охват'}
+function pts(a){return a.map(function(p){return p.join(',')}).join(' ')}
+function mdraw(){var M=dm(),mx=0,tot=0,t0=0,mn=9;M.forEach(function(x){mx=Math.max(mx,x.base);tot+=x.kg;t0+=x.kg0});
+$('msv').textContent=ms+'%';$('fv').textContent=$('fr').value;var mf=+$('fr').value;
+$('sm').textContent='Последняя миля района: '+F(t0)+' → '+F(tot)+' кг CO₂ в день'+(t0>0?' (−'+F((1-tot/t0)*100)+'%)':'');
+$('lgt').textContent=ly===0?'Зелёный: низкий след на посылку, оранжевый: высокий.':ly===1?'Зелёный: много свободных ячеек, оранжевый: мало.':'Зелёный: высокий охват пунктами, оранжевый: низкий.';
+var order=D.map(function(d,i){return i});if(sel&&sel.t==='d'){order.splice(order.indexOf(sel.i),1);order.push(sel.i)}
+var h='<rect width="640" height="420" fill="var(--bg)"/><g id="gd">';
+order.forEach(function(i){var d=D[i],x=M[i];h+='<polygon class="dst'+(sel&&sel.t==='d'&&sel.i===i?' on':'')+'" data-i="'+i+'" points="'+pts(d[1])+'" style="fill:'+hue(lv(x)/(ly===0?mx*1.05:1))+'" data-tip="'+d[0]+': '+vt(x)+'"/>'});
+h+='</g><g style="pointer-events:none"><path d="M0 255C120 235 180 305 300 272S520 205 640 245" fill="none" stroke="#8EC5E8" stroke-width="14" stroke-linecap="round" opacity=".55"/>';
+h+='<path d="M250 140L250 280M330 120L330 300M410 140L410 280M220 210L440 210M80 200L560 200" fill="none" stroke="var(--bg)" stroke-width="3" opacity=".7"/>';
+h+='<ellipse cx="290" cy="175" rx="26" ry="14" fill="var(--g)" opacity=".28"/><ellipse cx="455" cy="320" rx="30" ry="16" fill="var(--g)" opacity=".25"/><ellipse cx="150" cy="130" rx="28" ry="14" fill="var(--g)" opacity=".25"/>';
+if(zn)PT.forEach(function(p){if(vis(p))h+='<circle cx="'+p[2]+'" cy="'+p[3]+'" r="48" fill="var(--g)" opacity=".13" stroke="var(--g)" stroke-dasharray="3 4"/>'});
+if(rt)D.forEach(function(d){h+='<path class="rt" d="M'+WH[0]+' '+WH[1]+' Q'+((WH[0]+d[2][0])/2)+' '+((WH[1]+d[2][1])/2-40)+' '+d[2][0]+' '+d[2][1]+'" stroke="var(--wr)" stroke-width="2"/>'});
+D.forEach(function(d,i){var x=M[i];h+='<text class="lab" x="'+d[2][0]+'" y="'+(d[2][1]-2)+'">'+d[0]+'</text><text class="lab" x="'+d[2][0]+'" y="'+(d[2][1]+13)+'" style="font-weight:600;font-size:11px">'+vt(x)+'</text>'});
+h+='</g>';
+PT.forEach(function(p,i){h+='<g class="mpt '+(p[1]?'pv':'ps')+(sel&&sel.t==='p'&&sel.i===i?' sel':'')+(vis(p)?'':' off')+'" data-p="'+i+'" tabindex="0" role="button" aria-label="'+p[0]+'" data-tip="'+p[0]+': свободно '+p[4]+' ячеек"><circle class="ha" cx="'+p[2]+'" cy="'+p[3]+'" r="24"/><circle class="c" cx="'+p[2]+'" cy="'+p[3]+'" r="11"/><text x="'+p[2]+'" y="'+(p[3]+3.5)+'">'+p[4]+'</text></g>'});
+h+='<g style="pointer-events:none"><rect x="82" y="242" width="16" height="16" rx="4" fill="var(--wr)"/><text class="lab" x="90" y="238" style="font-size:10px">склад СДЭК</text></g>';
+$('vp').innerHTML=h;app();pnl(M)}
+function vis(p){return (!onlyP||!p[1])&&p[4]>=+$('fr').value}
+function pnl(M){if(!sel){return}if(sel.t==='d'){var x=M[sel.i];$('dn').textContent='Район «'+x.n+'»';$('dd').textContent='Посылок в день: '+x.par+'. Последняя миля: '+F(x.it,2)+' кг на посылку (без пунктов '+F(x.base,2)+'). Охват пунктами: '+Math.round(x.cov*100)+'%. Свободных ячеек: '+x.free+'. Район даёт '+F(x.kg)+' кг CO₂ в день.';$('ad').hidden=true}
+else{var p=PT[sel.i];$('dn').textContent=p[0];$('dd').textContent=(p[1]?'Пункт выдачи':'Постамат')+' в районе «'+D[p[6]][0]+'»: свободно '+p[4]+' ячеек, до ближайших домов около '+p[5]+' м. Заменяет до '+Math.round(p[4]/3)+' поездок курьера в день.';$('ad').hidden=false}}
+var svg=$('mm'),dr=null;
+function sp(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function app(){T.x=Math.min(0,Math.max(640*(1-T.k),T.x));T.y=Math.min(0,Math.max(420*(1-T.k),T.y));$('vp').setAttribute('transform','translate('+T.x+' '+T.y+') scale('+T.k+')');svg.style.touchAction=T.k>1?'none':'pan-y'}
+function zoom(f,c){var k2=Math.min(5,Math.max(1,T.k*f));c=c||{x:320,y:210};T.x=c.x-(c.x-T.x)*k2/T.k;T.y=c.y-(c.y-T.y)*k2/T.k;T.k=k2;app()}
+$('zi').onclick=function(){zoom(1.4)};$('zo').onclick=function(){zoom(1/1.4)};$('zr').onclick=function(){T={x:0,y:0,k:1};app()};
+svg.addEventListener('wheel',function(e){if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,sp(e))},{passive:false});
+svg.addEventListener('pointerdown',function(e){dr={x:e.clientX,y:e.clientY,d:0};moved=false});
+addEventListener('pointerup',function(){dr=null});
+svg.addEventListener('pointermove',function(e){var tip=$('tip');
+if(dr&&T.k>1&&e.buttons!==0){var sc=640/svg.getBoundingClientRect().width,dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.d+=Math.abs(dx)+Math.abs(dy);if(dr.d>4)moved=true;T.x+=dx*sc;T.y+=dy*sc;dr.x=e.clientX;dr.y=e.clientY;app();tip.hidden=true;return}
+var t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}
+if(t.classList.contains('dst')&&t.parentNode.lastChild!==t&&!dr)t.parentNode.appendChild(t);
+var w=$('mw').getBoundingClientRect();tip.textContent=t.getAttribute('data-tip');tip.hidden=false;tip.style.left=Math.min(w.width-170,e.clientX-w.left+12)+'px';tip.style.top=(e.clientY-w.top+12)+'px'});
+svg.addEventListener('pointerleave',function(){$('tip').hidden=true});
+function pick(t){if(moved){moved=false;return}var p=t.closest('.mpt'),d=t.closest('.dst');sel=p?{t:'p',i:+p.dataset.p}:d?{t:'d',i:+d.dataset.i}:null;if(!sel){$('dn').textContent='Выберите район или точку';$('dd').textContent='Нажмите на район или на точку.';$('ad').hidden=true}mdraw()}
+svg.addEventListener('click',function(e){pick(e.target)});
+svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var p=e.target.closest&&e.target.closest('.mpt');if(p){e.preventDefault();sel={t:'p',i:+p.dataset.p};mdraw()}}});
+Q('#ly button').forEach(function(b){b.onclick=function(){ly=+b.dataset.l;Q('#ly button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});mdraw()}});
+function tgl(id,fn){$(id).onclick=function(){var v=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',v);fn(v);mdraw()}}
+tgl('tg1',function(v){zn=v});tgl('tg2',function(v){rt=v});tgl('tg3',function(v){onlyP=v});
+$('ms').oninput=function(){ms=+this.value;mdraw()};$('fr').oninput=mdraw;
+$('ad').onclick=function(){if(sel&&sel.t==='p'&&cmp.indexOf(sel.i)<0&&cmp.length<3)cmp.push(sel.i);$('cc').textContent=cmp.length;$('cl').innerHTML=cmp.map(function(i){var p=PT[i];return '<div class="row"><span>'+p[0]+'</span><span>'+p[4]+' ячеек · −'+(p[4]/3*0.8).toFixed(1).replace('.',',')+' кг CO₂/день</span></div>'}).join('')};
+/* сеть маршрутов */
+var CT=[['Москва',37.6,55.75],['Санкт-Петербург',30.3,59.9],['Нижний Новгород',44,56.3],['Казань',49.1,55.8],['Самара',50.1,53.2],['Екатеринбург',60.6,56.8],['Новосибирск',82.9,55],['Красноярск',92.9,56],['Иркутск',104.3,52.3],['Владивосток',131.9,43.1],['Ростов-на-Дону',39.7,47.2],['Краснодар',39,45]];
+var LK=[[0,1],[0,2],[2,3],[3,5],[5,6],[6,7],[7,8],[8,9],[0,10],[10,11],[0,4],[4,5]],ra=0,rb=3;
+function xy(c){return[(c[1]-25)*8,(68-c[2])*15]}
+function hv(a,b){var R=6371,r=Math.PI/180,dl=(b[2]-a[2])*r,dn=(b[1]-a[1])*r,h=Math.pow(Math.sin(dl/2),2)+Math.cos(a[2]*r)*Math.cos(b[2]*r)*Math.pow(Math.sin(dn/2),2);return 2*R*Math.asin(Math.sqrt(h))*1.15}
+function rdraw(){var h='',i;for(i=30;i<=130;i+=10)h+='<line class="gl" x1="'+(i-25)*8+'" y1="0" x2="'+(i-25)*8+'" y2="400"/>';for(i=45;i<=65;i+=5)h+='<line class="gl" x1="0" y1="'+(68-i)*15+'" x2="880" y2="'+(68-i)*15+'"/>';
+LK.forEach(function(l){var a=xy(CT[l[0]]),b=xy(CT[l[1]]);h+='<line class="lk" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
+var A=xy(CT[ra]),B=xy(CT[rb]),d=hv(CT[ra],CT[rb]);
+if(ra!==rb)h+='<path class="rt" d="M'+A[0]+' '+A[1]+' Q'+((A[0]+B[0])/2-(B[1]-A[1])*.18)+' '+((A[1]+B[1])/2+(B[0]-A[0])*.18)+' '+B[0]+' '+B[1]+'" stroke="var(--g)" stroke-width="3.5" style="filter:drop-shadow(0 0 6px var(--g))"/>';
+CT.forEach(function(c,i){var p=xy(c);h+='<g class="nd'+(i===ra||i===rb?' on':'')+'" data-c="'+i+'" tabindex="0" role="button" aria-label="'+c[0]+'"><title>'+c[0]+'</title><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===ra||i===rb?9:6)+'"/><text x="'+(p[0]+12)+'" y="'+(p[1]+4)+'">'+c[0]+'</text></g>'});
+$('rm').innerHTML=h;
+$('rn').textContent=CT[ra][0]+' → '+CT[rb][0];$('rd').textContent=ra===rb?'Выберите два разных города.':'Дорожное расстояние (оценка: по прямой × 1,15): около '+F(Math.round(d/10)*10)+' км.';
+var m=mch(),md=[['Авто',.097],['Поезд',.025],['Самолёт',.6]],e=md.map(function(x){return m/1000*d*x[1]}),mx=Math.max.apply(null,e)||1;
+$('rb2').innerHTML=md.map(function(x,i){return '<div class="mbar"><span>'+x[0]+'</span><div class="bar" style="margin:0"><i style="width:'+e[i]/mx*100+'%"></i></div><b>'+F(e[i],2)+' кг</b></div>'}).join('');
+$('rh').textContent='Магистраль для посылки '+F(m,1)+' кг. Коэффициенты ориентировочные.'}
+function rfill(){var o=CT.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>'}).join('');$('rsa').innerHTML=o;$('rsb').innerHTML=o;$('rsa').value=ra;$('rsb').value=rb}
+rfill();$('rsa').onchange=function(){ra=+this.value;rdraw()};$('rsb').onchange=function(){rb=+this.value;rdraw()};
+$('rm').addEventListener('click',function(e){var n=e.target.closest('.nd');if(n){var i=+n.dataset.c;if(i!==ra){rb=i;$('rsb').value=rb;rdraw()}}});
+$('rm').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var n=e.target.closest&&e.target.closest('.nd');if(n){e.preventDefault();var i=+n.dataset.c;if(i!==ra){rb=i;$('rsb').value=rb;rdraw()}}}});
+$('ra2').onclick=function(){if(ra===rb)return;st.d=Math.max(50,Math.min(6000,Math.round(hv(CT[ra],CT[rb])/50)*50));calc();$('demo').scrollIntoView()};
+Q('#mt2 button').forEach(function(b,i){b.onclick=function(){Q('#mt2 button').forEach(function(x){x.setAttribute('aria-selected',x===b)});$('m0').hidden=i!==0;$('m1').hidden=i!==1;if(i===1)rdraw();else mdraw()}});
+var _calc=calc;calc=function(){_calc();mdraw();if(!$('m1').hidden)rdraw()};
+mdraw();
+function bars(c,l,a,lab){$(c).innerHTML=a.map(function(v){return '<div style="height:'+v+'%"></div>'}).join('');$(l).innerHTML=lab.map(function(x){return '<span>'+x+'</span>'}).join('')}
+bars('c1','l1',[55,62,70,72,80,92,48],['пн','вт','ср','чт','пт','сб','вс']);bars('c2','l2',[90,64,52,40,33],['Москва','Казань','СПб','Омск','Тула']);
+var mo=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],dat=[780,760,810,790,830,860,820];
+function cab(){var s=0,r=0,c=0;Q('.sw').forEach(function(e){if(e.getAttribute('aria-pressed')==='true'){s+=+e.dataset.s;r+=+e.dataset.r;c++}});var arr=mo.map(function(m,i){return i<7?dat[i]:Math.round(830-s/5)}),tot=arr.reduce(function(a,b){return a+b},0),p=tot/12000;
+$('bg').style.width=Math.min(100,p*100)+'%';$('bg').style.background=p>1?'var(--wr)':'var(--g)';$('bt').textContent='Прогноз года: '+F(tot/1000,1)+' т из 12 т ('+Math.round(p*100)+'%)';
+$('ch').innerHTML=arr.map(function(v,i){return '<div class="'+(i>6?'f':'')+'" style="height:'+v/900*100+'px" title="'+v+' кг"></div>'}).join('');$('lb').innerHTML=mo.map(function(m){return '<span>'+m+'</span>'}).join('');
+$('cs').textContent=F(s/1000,1);$('cr').textContent=F(r/1000,1);$('ct').textContent=c+' из 3';$('bd').className='badge'+(c>=2?' on':'');$('bd').textContent=c>=2?'Статус «Зелёный партнёр» получен. Бейдж можно разместить на сайте и упаковке.':'Включите две рекомендации, чтобы получить бейдж «Зелёный партнёр».'}
+Q('.sw').forEach(function(e){e.onclick=function(){e.setAttribute('aria-pressed',e.getAttribute('aria-pressed')!=='true');cab()}});cab();
+$('fm').onsubmit=function(e){e.preventDefault();dlg('Запрос принят (демо)','Роль: '+document.querySelector('#rl [aria-pressed=true]').textContent+'\nОрганизация: '+$('f1').value+'\nEmail: '+$('f2').value+'\n\nЗапрос не отправлен: это демонстрация.')};
+(function(){var car=$('car'),a=$('sk1'),b=$('sk2'),l=$('ln'),w1=$('w1'),w2=$('w2');
+function mk(c,t){var s='<svg xmlns="http://www.w3.org/2000/svg" width="360" height="70" viewBox="0 0 360 70">';t.forEach(function(r){s+='<rect x="'+r[0]+'" y="'+(70-r[1])+'" width="'+r[2]+'" height="'+r[1]+'" rx="'+r[2]/4+'" fill="'+c+'"/>'});return 'url("data:image/svg+xml,'+encodeURIComponent(s+'</svg>')+'")'}
+a.style.backgroundImage=mk('rgba(26,178,72,.08)',[[10,34,22],[50,48,26],[95,30,20],[130,52,28],[180,38,22],[220,56,26],[265,32,20],[300,46,26]]);b.style.backgroundImage=mk('rgba(26,178,72,.16)',[[0,24,18],[34,36,24],[80,22,16],[112,40,26],[160,26,20],[200,44,24],[246,24,18],[280,38,26],[322,22,20]]);
+function up(){var y=window.scrollY,m=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,y/m));car.style.transform='translateX('+p*(innerWidth-90)+'px)';var r=y*.9;w1.setAttribute('transform','rotate('+r+' 26 34)');w2.setAttribute('transform','rotate('+r+' 74 34)');a.style.backgroundPositionX=-y*.15+'px';b.style.backgroundPositionX=-y*.4+'px';l.style.setProperty('--lx',-y*.9+'px')}
+addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})();
+</script>
+</body>
+</html>
