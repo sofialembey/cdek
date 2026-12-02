@@ -85,8 +85,8 @@ svg.map{width:100%;height:auto;display:block;background:var(--bg);border:1px sol
 .sw u{width:44px;height:26px;border-radius:13px;background:var(--ln);position:relative;flex:none;transition:.2s}.sw u::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
 .sw[aria-pressed="true"]{border-color:var(--g)}.sw[aria-pressed="true"] u{background:var(--g)}.sw[aria-pressed="true"] u::after{left:21px}
 .badge{margin-top:14px;padding:14px;border:1px dashed var(--ln);border-radius:14px;color:var(--mu);font-size:14px}.badge.on{border:1px solid var(--g);color:var(--tx);background:var(--gl)}
-.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.plan.h{border-color:var(--g);background:var(--bg);box-shadow:0 0 0 1px var(--g)}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.plan.h{border-color:var(--g);background:#0C2B1A;color:#fff}.plan.h .pr{color:#7BE495}.plan.h .mu,.plan.h ul{color:#C9D9CF}.plan .pr{font-size:22px}
 .pr{font-size:26px;font-weight:800;margin:6px 0}.plan ul{padding-left:18px;margin:0;color:var(--mu);font-size:14px}
 form{display:grid;gap:12px;max-width:520px}
 input[type=text],input[type=email],input[type=tel],textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit}
@@ -197,10 +197,13 @@ input[type=number]{width:100%;min-height:44px;padding:0 12px;border-radius:12px;
 <div id="r1" class="card" hidden><h3>Загрузка ячеек по дням недели, %</h3><div class="kp"><div><b>72%</b><span>занято ячеек</span></div><div><b>340</b><span>возвратов за месяц</span></div><div><b>−18%</b><span>поездок курьера</span></div></div><div class="chart" id="c1"></div><div class="cl" id="l1"></div></div>
 <div id="r2" class="card" hidden><h3>Сеть по городам, т CO₂ за год</h3><div class="kp"><div><b>120</b><span>точек в сети</span></div><div><b>84 т</b><span>CO₂ сэкономлено</span></div><div><b>4,6</b><span>рейтинг надёжности</span></div></div><div class="chart" id="c2"></div><div class="cl" id="l2"></div></div></section>
 
-<section id="price"><h2>Тарифы</h2><p class="sub">Рабочие ориентиры, цены нужно проверить тестом.</p>
-<div class="plans"><div class="card plan"><h3>Старт</h3><div class="pr">0 ₽</div><ul><li>След в накладной и кабинете</li><li>Калькулятор схем</li></ul></div>
-<div class="card plan"><h3>Профессиональный</h3><div class="pr">от 5 000 ₽ / мес</div><ul><li>Отчёт Scope 3, PDF и Excel</li><li>API для учётной системы</li><li>Рекомендации по консолидации</li></ul></div>
-<div class="card plan h"><h3>Расширенный</h3><div class="pr">от 15 000 ₽ / мес</div><ul><li>Углеродный бюджет и бейдж</li><li>Интеграции 1С и ERP</li><li>Отраслевая аналитика</li><li>Консалтинг и внедрение</li></ul></div></div></section>
+<section id="price"><h2>Тарифы</h2><p class="sub">Четыре уровня: от бесплатного следа в накладной до корпоративной платформы. Цены в месяц без НДС, ориентировочные; при оплате за год скидка 15%.</p>
+<div class="plans">
+<div class="card plan"><h3>Старт</h3><div class="pr">0 ₽</div><p class="mu" style="margin:0 0 8px">След в накладной, калькулятор схем</p><ul><li>До 300 отправок в месяц</li><li>Калькулятор схем и подсказки</li><li>Базовый бейдж</li></ul></div>
+<div class="card plan"><h3>Эко-бизнес</h3><div class="pr">2 900 ₽/мес</div><p class="mu" style="margin:0 0 8px">Отчёт Scope 3 раз в квартал, бейдж</p><ul><li>До 1 000 отправок в месяц</li><li>Квартальный отчёт в PDF</li><li>Бейдж «Зелёный партнёр»</li><li>История за 12 месяцев</li></ul></div>
+<div class="card plan"><h3>Профессиональный</h3><div class="pr">9 900 ₽/мес</div><p class="mu" style="margin:0 0 8px">Scope 3 (PDF, Excel), API, рекомендации</p><ul><li>До 10 000 отправок в месяц</li><li>Рекомендации по консолидации и пунктам выдачи</li><li>Углеродный бюджет</li><li>API для вашей учётной системы</li></ul></div>
+<div class="card plan h"><h3>Корпоративный</h3><div class="pr">от 29 900 ₽/мес</div><p class="mu" style="margin:0 0 8px">SLA, интеграции 1С и ERP, менеджер</p><ul><li>До 50 000 отправок в месяц</li><li>Интеграции с 1С и ERP, персональный менеджер</li><li>Отраслевая аналитика</li><li>Верифицированный отчёт: 45 000 ₽ в год</li></ul></div>
+</div></section>
 
 <section id="contact"><h2>Подключите организацию</h2><p class="sub">Оставьте контакты, и мы покажем платформу на ваших данных.</p>
 <form id="fm"><div class="seg" id="rl"><button type="button" aria-pressed="true">Отправляю</button><button type="button" aria-pressed="false">Принимаю</button><button type="button" aria-pressed="false">Управляю сетью</button></div>
